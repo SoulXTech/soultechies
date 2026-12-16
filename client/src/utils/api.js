@@ -1,4 +1,6 @@
-const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const API_BASE_URL = import.meta.env.PROD
+  ? 'https://soultechies-611a.vercel.app'
+  : ''
 
 async function requestJson(path, options = {}) {
   const { token, headers = {}, ...rest } = options
