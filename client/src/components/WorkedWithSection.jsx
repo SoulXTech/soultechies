@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import gsap from 'gsap'
 import { Application } from '@splinetool/runtime'
+import { submitInquiry } from '../utils/api'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -318,6 +319,7 @@ export default function WorkedWithSection({ isPreloaderDone }) {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   // Mouse tracking state for 3D model look-at
   const mouseTargetRef = useRef({ x: 0, y: 0 })
@@ -338,14 +340,27 @@ export default function WorkedWithSection({ isPreloaderDone }) {
   }
 
   // Handle Form Submission
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    if (!formData.name || !formData.email) return
+    if (!formData.name || !formData.email || isSubmitting) return
+
     setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
+    setSubmitError('')
+
+    try {
+      await submitInquiry({
+        name: formData.name,
+        email: formData.email,
+        selectedServices: formData.selectedServices,
+        message: formData.message,
+        source: 'desktop',
+      })
       setIsSubmitted(true)
-    }, 1200)
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to send your brief right now. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   // Initialize Spline 3D Application
@@ -1406,6 +1421,23 @@ export default function WorkedWithSection({ isPreloaderDone }) {
                   }}
                 />
               </div>
+
+              {submitError && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: '10px 14px',
+                    borderRadius: '10px',
+                    background: 'rgba(239, 68, 68, 0.14)',
+                    border: '1px solid rgba(248, 113, 113, 0.45)',
+                    color: '#fecaca',
+                    fontFamily: "'Plus Jakarta Sans', sans-serif",
+                    fontSize: '12.5px',
+                  }}
+                >
+                  {submitError}
+                </div>
+              )}
 
               {/* Row 4: Submit Button */}
               <button

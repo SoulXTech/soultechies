@@ -23,6 +23,7 @@ import {
 import { projectsData } from '../ProjectShowcase'
 import { SERVICES_DATA } from '../ServicesSection'
 import { CLIENT_LOGOS, PROCESS_STEPS } from '../WorkedWithSection'
+import { submitInquiry } from '../../utils/api'
 
 const MOBILE_PROCESS_STEPS = [
   {
@@ -103,6 +104,7 @@ export default function MobileView() {
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
 
   const currentProject = useMemo(() => {
     return projectsData[currentProjectIdx] || projectsData[0]
@@ -167,15 +169,29 @@ export default function MobileView() {
     touchStartXRef.current = null
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
+    if (isSubmitting) return
+
     setIsSubmitting(true)
-    setTimeout(() => {
-      setIsSubmitting(false)
+    setSubmitError('')
+
+    try {
+      await submitInquiry({
+        name: formData.name,
+        email: formData.email,
+        projectType: formData.projectType,
+        message: formData.message,
+        source: 'mobile',
+      })
       setIsSubmitted(true)
-      setTimeout(() => setIsSubmitted(false), 5000)
       setFormData({ name: '', email: '', projectType: 'Web Application', message: '' })
-    }, 1200)
+      setTimeout(() => setIsSubmitted(false), 5000)
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to send your request right now. Please try again.')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const scrollToSection = (id) => {
@@ -2270,6 +2286,22 @@ export default function MobileView() {
                       }}
                     />
                   </div>
+
+                  {submitError && (
+                    <div
+                      role="alert"
+                      style={{
+                        padding: '10px 14px',
+                        borderRadius: '10px',
+                        background: 'rgba(239, 68, 68, 0.14)',
+                        border: '1px solid rgba(248, 113, 113, 0.45)',
+                        color: '#fecaca',
+                        fontSize: '12.5px',
+                      }}
+                    >
+                      {submitError}
+                    </div>
+                  )}
 
                   <button
                     type="submit"
