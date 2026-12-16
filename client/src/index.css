@@ -282,6 +282,16 @@ html.lenis, html.lenis body {
   -webkit-font-smoothing: antialiased;
 }
 
+.hero-section-nav-cluster {
+  position: fixed;
+  left: clamp(24px, 3.8vw, 56px);
+  bottom: clamp(28px, 4.2vh, 48px);
+  z-index: 45;
+  pointer-events: auto;
+  user-select: none;
+  will-change: transform, opacity, filter;
+}
+
 .hero-subtext-actions {
   display: flex;
   align-items: center;
@@ -295,13 +305,33 @@ html.lenis, html.lenis body {
   justify-content: center;
   width: clamp(40px, 2.9vw, 46px);
   height: clamp(40px, 2.9vw, 46px);
+  padding: 0;
   border-radius: 14px;
-  background: #10121a;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.88);
-  cursor: default;
+  background: rgba(16, 18, 26, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   user-select: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.hero-subtext-icon-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: rgba(28, 30, 44, 0.96);
+  border-color: rgba(192, 132, 252, 0.55);
+  color: #ffffff;
+}
+
+.hero-subtext-icon-btn:active:not(:disabled) {
+  transform: translateY(0px) scale(0.96);
+}
+
+.hero-subtext-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .hero-subtext-footnote {

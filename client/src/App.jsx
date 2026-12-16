@@ -11,6 +11,7 @@ import ProjectShowcase from './components/ProjectShowcase'
 import WorkedWithSection from './components/WorkedWithSection'
 import FooterSection from './components/FooterSection'
 import Navbar from './components/Navbar'
+import SectionNavigator from './components/SectionNavigator'
 import MobileView from './components/mobile/MobileView'
 import { useScrollTimeline } from './hooks/useScrollTimeline'
 import { useIsMobileOrTablet } from './hooks/useIsMobileOrTablet'
@@ -50,7 +51,7 @@ function App() {
   }, [])
 
   // Initialize Lenis smooth scroll + GSAP ScrollTrigger ONLY on desktop main site
-  useScrollTimeline(isPreloaderDone, !isMobileOrTablet && !isAdminRoute)
+  const lenisRef = useScrollTimeline(isPreloaderDone, !isMobileOrTablet && !isAdminRoute)
 
   // Lock scroll during preloader, reset to top, and refresh on complete (for desktop)
   useEffect(() => {
@@ -138,7 +139,8 @@ function App() {
         <Preloader onComplete={() => setIsPreloaderDone(true)} />
       )}
 
-      {/* Layer 3: Bottom Navbar (above all after preloader) */}
+      {/* Layer 3: Floating Section Up/Down Controls & Bottom Navbar */}
+      <SectionNavigator isPreloaderDone={isPreloaderDone} lenisRef={lenisRef} />
       <Navbar isPreloaderDone={isPreloaderDone} />
     </div>
   )

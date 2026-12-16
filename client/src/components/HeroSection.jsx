@@ -309,32 +309,13 @@ export default function HeroSection({ isPreloaderDone, onGapMeasured }) {
           Scalable web apps, mobile platforms, and bespoke digital solutions — engineered for real impact.
         </p>
 
-        <div className="hero-subtext-actions">
-          <div
-            className="hero-subtext-icon-btn"
-            title="Solutions & Architecture"
-          >
-            <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
-              <rect x="2" y="2" width="6.5" height="6.5" rx="1.2" stroke="currentColor" strokeWidth="1.8" />
-              <rect x="11.5" y="2" width="6.5" height="6.5" rx="1.2" stroke="currentColor" strokeWidth="1.8" />
-              <rect x="11.5" y="11.5" width="6.5" height="6.5" rx="1.2" stroke="currentColor" strokeWidth="1.8" />
-              <rect x="2.5" y="12" width="2" height="2" fill="currentColor" />
-              <rect x="6" y="12" width="2" height="2" fill="currentColor" />
-              <rect x="2.5" y="15.5" width="2" height="2" fill="currentColor" />
-              <rect x="6" y="15.5" width="2" height="2" fill="currentColor" />
-            </svg>
-          </div>
-
-          <div
-            className="hero-subtext-icon-btn"
-            title="Next Section"
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="12" y1="4" x2="12" y2="20" />
-              <polyline points="6 14 12 20 18 14" />
-            </svg>
-          </div>
-        </div>
+        <div
+          aria-hidden="true"
+          style={{
+            height: 'clamp(40px, 2.9vw, 46px)',
+            pointerEvents: 'none',
+          }}
+        />
       </div>
 
       {/* Floating Credibility Cards Layer (Exact Style & Height Match) */}
