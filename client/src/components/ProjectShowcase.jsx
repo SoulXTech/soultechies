@@ -369,7 +369,7 @@ export default function ProjectShowcase({ isPreloaderDone }) {
             height: '100%',
             position: 'relative',
             zIndex: 2,
-            padding: 'clamp(36px, 6vh, 64px) clamp(16px, 2.5vw, 36px) clamp(32px, 5vh, 56px) clamp(16px, 2.5vw, 36px)',
+            padding: 'clamp(36px, 6vh, 64px) clamp(16px, 2.5vw, 36px) calc(clamp(28px, 4.2vh, 48px) + clamp(40px, 2.9vw, 46px) + 28px) clamp(16px, 2.5vw, 36px)',
             background: 'radial-gradient(ellipse at 15% 50%, rgba(0, 0, 0, 0.45) 0%, transparent 80%)',
             borderRadius: '24px',
             boxSizing: 'border-box',
