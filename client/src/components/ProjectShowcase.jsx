@@ -8,6 +8,46 @@ gsap.registerPlugin(ScrollTrigger)
 export const projectsData = [
   {
     id: 1,
+    title: 'EMBER & DRIFT — D2C COFFEE & COCOA',
+    year: '2026',
+    category: 'E-Commerce / D2C Brand',
+    description: 'An artisanal D2C coffee and hot chocolate storefront crafted for slow mornings and rainy evenings. Features rich product storytelling across whole beans, grounds, cocoa tins, and cold brews, paired with promo-code basket management and seamless checkout.',
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'E-Commerce', 'Cart & Checkout', 'D2C Storefront'],
+    image: '/projects/ember-and-drift.jpg',
+    link: 'https://ecommerce-delta-five-53.vercel.app/',
+  },
+  {
+    id: 2,
+    title: 'THE COPPER LADLE — CAFÉ & KITCHEN',
+    year: '2026',
+    category: 'Hospitality / Café & Kitchen OS',
+    description: 'A warm neighborhood café and kitchen platform featuring an interactive seasonal menu with dietary filters, event showcases, and a live kitchen ticket board for tracking table orders, allergy notes, and prep status in real time.',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'Menu Engine', 'Kitchen Ticket Board', 'Responsive UI'],
+    image: '/projects/copper-ladle.svg',
+    link: 'https://cafe-and-kitchen-six.vercel.app/',
+  },
+  {
+    id: 3,
+    title: 'DRIFTLINE — TRAVEL CONCIERGE',
+    year: '2026',
+    category: 'Travel & Concierge Platform',
+    description: 'A handpicked small-group and bespoke travel platform covering destinations across Bali, Ladakh, Kerala, Santorini, Japan, and Morocco. Includes budget and story filtering, trip comparison, live seat availability, and 24/7 concierge care.',
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'Trip Search & Filters', 'Comparison Engine', 'Booking UX'],
+    image: '/projects/driftline-travel.jpg',
+    link: 'https://travel-agency-green-eta.vercel.app/',
+  },
+  {
+    id: 4,
+    title: 'IRONDESK GYM — FITNESS PLATFORM',
+    year: '2026',
+    category: 'Fitness & Gym Management',
+    description: 'A coached strength training website and member management portal featuring tap-to-enter access, structured training tracks, progress milestones, transparent membership plans, free 3-day trial pass booking, and member login.',
+    tags: ['Next.js', 'React', 'Tailwind CSS', 'Member Portal', 'Plan Management', 'Trial Booking'],
+    image: '/projects/irondesk-gym.jpg',
+    link: 'https://gym-and-fitness-seven.vercel.app/',
+  },
+  {
+    id: 5,
     title: 'FACE RECOGNITION ATTENDANCE',
     year: '2025',
     category: 'Mobile Application',
@@ -17,7 +57,7 @@ export const projectsData = [
     link: '#',
   },
   {
-    id: 2,
+    id: 6,
     title: 'DREAM INK — BILLING SYSTEM',
     year: '2024',
     category: 'Software / Business Utility',
@@ -27,7 +67,7 @@ export const projectsData = [
     link: '#',
   },
   {
-    id: 3,
+    id: 7,
     title: 'HOPZY.IN TRAVEL PLATFORM',
     year: '2024',
     category: 'Full-Stack Travel Platform',
@@ -37,7 +77,7 @@ export const projectsData = [
     link: '#',
   },
   {
-    id: 4,
+    id: 8,
     title: 'CAR HUNT — CAR RENTAL',
     year: '2024',
     category: 'Full-Stack Web Application',
@@ -47,7 +87,7 @@ export const projectsData = [
     link: '#',
   },
   {
-    id: 5,
+    id: 9,
     title: 'AI RESUME BUILDER & STUDIO',
     year: '2025',
     category: 'Full-Stack Web Application',
@@ -57,7 +97,7 @@ export const projectsData = [
     link: '#',
   },
   {
-    id: 6,
+    id: 10,
     title: 'BUDGET NINJA — EXPENSE TRACKER',
     year: '2023',
     category: 'Full-Stack / Financial Management',
@@ -67,7 +107,7 @@ export const projectsData = [
     link: '#',
   },
   {
-    id: 7,
+    id: 11,
     title: 'NINJARO — E-COMMERCE WEBSITE',
     year: '2024',
     category: 'E-commerce / Brand Website',
@@ -453,7 +493,11 @@ export default function ProjectShowcase({ isPreloaderDone }) {
               onMouseEnter={(e) => (e.currentTarget.style.color = '#00f0ff')}
               onMouseLeave={(e) => (e.currentTarget.style.color = '#ffffff')}
             >
-              <span>EXPLORE CASE STUDY</span>
+              <span>
+                {currentProject.link && currentProject.link !== '#'
+                  ? 'VISIT LIVE PROJECT'
+                  : 'EXPLORE CASE STUDY'}
+              </span>
               <ExternalLink size={15} style={{ opacity: 0.85 }} />
             </a>
           </div>

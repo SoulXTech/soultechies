@@ -1249,9 +1249,9 @@ export default function MobileView() {
                   letterSpacing: '0.04em',
                 }}
               >
-                <span>0{currentProjectIdx + 1}</span>
+                <span>{String(currentProjectIdx + 1).padStart(2, '0')}</span>
                 <span style={{ opacity: 0.35 }}>/</span>
-                <span style={{ opacity: 0.6 }}>0{projectsData.length}</span>
+                <span style={{ opacity: 0.6 }}>{String(projectsData.length).padStart(2, '0')}</span>
               </div>
             </div>
 
@@ -1465,6 +1465,8 @@ export default function MobileView() {
                 {/* Case Study CTA Button */}
                 <a
                   href={currentProject.link || '#'}
+                  target={currentProject.link && currentProject.link !== '#' ? '_blank' : undefined}
+                  rel={currentProject.link && currentProject.link !== '#' ? 'noopener noreferrer' : undefined}
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
